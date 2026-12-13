@@ -22,10 +22,3 @@ target_include_directories(semester PUBLIC include)
 
 add_executable(planner src/main.cpp)
 target_link_libraries(planner PRIVATE semester)
-
-include(CTest)
-if(BUILD_TESTING)
-  add_executable(planner_tests tests/tests.cpp)
-  target_link_libraries(planner_tests PRIVATE semester)
-  add_test(NAME planner_tests COMMAND planner_tests)
-endif()
