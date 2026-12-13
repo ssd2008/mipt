@@ -17,7 +17,7 @@ void usage(std::ostream& out) {
       << "Даты: ДД.ММ.ГГГГ или ГГГГ-ММ-ДД. Время: ЧЧ:ММ.\n";
 }
 
-}  // namespace
+}
 
 int main(int argc, char* argv[]) {
   std::filesystem::path file = "semester.plan";

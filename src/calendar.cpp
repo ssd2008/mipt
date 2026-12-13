@@ -14,7 +14,7 @@ unsigned digits(std::string_view text) {
   return parse_number<unsigned>(text, "дата или время");
 }
 
-}  // namespace
+}
 
 Date parse_date(std::string_view text) {
   unsigned y = 0;
@@ -102,10 +102,9 @@ Interval<Date> event_dates(Date current_date) {
 
   auto limit = current + years{10};
   if (!limit.ok()) {
-    // Через десять лет вместо 29 февраля берём 28 февраля.
     limit = limit.year() / February / 28;
   }
   return {Date{start_year / September / 1}, Date{limit}};
 }
 
-}  // namespace semester
+}

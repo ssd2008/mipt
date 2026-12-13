@@ -9,7 +9,6 @@
 namespace semester {
 namespace {
 
-// Подходит как для чтения из const-контейнера, так и для правки копии.
 template <typename Collection>
 auto find_event(Collection& events, Id id) {
   auto it = std::find_if(events.begin(), events.end(),
@@ -35,13 +34,12 @@ bool earlier(const Event& left, const Event& right) {
     return a.date < b.date;
   }
   if (a.time != b.time) {
-    // Пустое время идёт раньше 00:00.
     return a.time < b.time;
   }
   return left.id < right.id;
 }
 
-}  // namespace
+}
 
 Planner::Planner(std::unique_ptr<Storage> storage, Date current_date)
     : storage_(std::move(storage)), allowed_dates_(event_dates(current_date)) {
@@ -52,7 +50,6 @@ Planner::Planner(std::unique_ptr<Storage> storage, Date current_date)
   validate(schedule_);
 }
 
-// Старые записи можно открыть, перенести или удалить и в новом учебном году.
 void Planner::check_date(Date date) const {
   if (!allowed_dates_.contains(date)) {
     throw std::invalid_argument(
@@ -62,7 +59,6 @@ void Planner::check_date(Date date) const {
 }
 
 void Planner::commit(Schedule&& next) {
-  // Сначала сохраняем снимок. Если запись не удалась, schedule_ не меняется.
   storage_->save(schedule_, next);
   schedule_ = std::move(next);
 }
@@ -104,4 +100,4 @@ std::vector<Event> Planner::list(const Filter& filter) const {
   return result;
 }
 
-}  // namespace semester
+}

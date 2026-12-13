@@ -32,4 +32,4 @@ class Console final {
   std::ostream& out_;
 };
 
-}  // namespace semester
+}

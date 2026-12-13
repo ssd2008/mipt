@@ -16,7 +16,6 @@ class Storage {
   virtual ~Storage() = default;
   [[nodiscard]] virtual Schedule load() const = 0;
 
-  // При ошибке в хранилище остаётся предыдущая версия.
   virtual void save(const Schedule& previous, const Schedule& next) = 0;
 };
 
@@ -30,4 +29,4 @@ class FileStorage final : public Storage {
   std::filesystem::path path_;
 };
 
-}  // namespace semester
+}

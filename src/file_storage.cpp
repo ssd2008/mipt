@@ -15,8 +15,6 @@ namespace {
 
 namespace fs = std::filesystem;
 
-// Одна папка на файл. Создание папки одновременно резервирует право записи.
-// Удаляем только собственный временный файл, даже при исключении.
 class PendingWrite final {
  public:
   explicit PendingWrite(fs::path target) : folder_(std::move(target)) {
@@ -130,7 +128,7 @@ void write_schedule(std::ostream& out, const Schedule& schedule) {
   }
 }
 
-}  // namespace
+}
 
 FileStorage::FileStorage(fs::path path) : path_(std::move(path)) {
   if (path_.empty()) {
@@ -158,7 +156,6 @@ Schedule FileStorage::load() const {
 
 void FileStorage::save(const Schedule& previous, const Schedule& next) {
   PendingWrite pending(path_);
-  // Второй запущенный экземпляр мог сохранить изменения раньше нас.
   if (load() != previous) {
     throw std::runtime_error(
         "Расписание изменилось на диске. Перезапустите программу.");
@@ -171,4 +168,4 @@ void FileStorage::save(const Schedule& previous, const Schedule& next) {
   fs::rename(pending.file(), path_);
 }
 
-}  // namespace semester
+}

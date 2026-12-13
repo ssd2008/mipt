@@ -20,7 +20,7 @@ bool has_control_characters(std::string_view text) {
                      [](unsigned char c) { return c < ' ' || c == 127; });
 }
 
-}  // namespace
+}
 
 Type parse_type(std::string_view text) {
   switch (parse_number<unsigned>(text, "тип")) {
@@ -119,4 +119,4 @@ void validate(const Schedule& schedule) {
   }
 }
 
-}  // namespace semester
+}

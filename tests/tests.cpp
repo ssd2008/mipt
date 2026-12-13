@@ -20,7 +20,6 @@ namespace {
 using namespace semester;
 namespace fs = std::filesystem;
 
-// В отличие от assert, проверки работают также в Release.
 #define CHECK(condition)                                                    \
   do {                                                                      \
     if (!(condition)) {                                                     \
@@ -58,7 +57,6 @@ class Sandbox final {
   Sandbox& operator=(Sandbox&&) = delete;
 
   [[nodiscard]] fs::path file() const { return folder_ / "my schedule.plan"; }
-  // Фиксируем дату для примеров, чтобы тесты работали в любом учебном году.
   [[nodiscard]] Planner open(Date current = parse_date("13.12.2026")) const {
     return Planner(std::make_unique<FileStorage>(file()), current);
   }
@@ -189,18 +187,18 @@ void filter_and_order() {
   auto deadline = lesson("2026-12-20", "23:59");
   deadline.type = Type::Deadline;
   deadline.priority = Priority::High;
-  p.add(deadline);                       // 1, воскресенье
-  p.add(lesson("2026-12-14"));           // 2, понедельник
-  p.add(lesson("2026-12-14"));           // 3, то же время
-  p.add(lesson("2026-12-14", "00:00"));  // 4
+  p.add(deadline);
+  p.add(lesson("2026-12-14"));
+  p.add(lesson("2026-12-14"));
+  p.add(lesson("2026-12-14", "00:00"));
   auto untimed = lesson("2026-12-14");
   untimed.time.reset();
-  p.add(untimed);  // 5, без времени
+  p.add(untimed);
   deadline.date = parse_date("2026-12-21");
-  p.add(deadline);  // 6, следующая неделя
+  p.add(deadline);
   deadline.date = parse_date("2026-12-16");
   deadline.priority = Priority::Low;
-  p.add(deadline);  // 7, низкий приоритет
+  p.add(deadline);
 
   Filter f;
   f.period = week_of(parse_date("16.12.2026"));
@@ -424,7 +422,6 @@ void custom_period() {
   p.add(lesson("2026-12-17"));
   const auto original = dir.read();
 
-  // Сначала вводим неверный конец периода. Повторно вводим только его.
   const auto output = run(p, "7\n14.12.2026\n13.12.2026\n16.12.2026\n\n\n0\n");
   CHECK(output.find("Конец интервала раньше начала") != std::string::npos);
   CHECK(output.find("Период 2026-12-14 — 2026-12-16") != std::string::npos);
@@ -544,7 +541,7 @@ void retry_date() {
   CHECK(task.time == parse_time("12:00"));
 }
 
-}  // namespace
+}
 
 int main() {
   const std::vector<std::pair<std::string, void (*)()>> tests{

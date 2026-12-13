@@ -12,14 +12,12 @@ namespace semester {
 
 using Id = std::uint64_t;
 
-// Числовые коды входят в формат файла.
 enum class Type { Lesson = 1, Deadline, Exam, Personal };
 enum class Priority { Low = 1, Normal, High };
 
 std::string_view label(Type type);
 std::string_view label(Priority priority);
 
-// Консоль и файл используют одни и те же числовые коды.
 Type parse_type(std::string_view text);
 Priority parse_priority(std::string_view text);
 
@@ -59,4 +57,4 @@ struct Filter final {
 void validate(const Details& details);
 void validate(const Schedule& schedule);
 
-}  // namespace semester
+}

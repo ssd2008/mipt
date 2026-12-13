@@ -7,7 +7,6 @@
 
 namespace semester {
 
-// Календарный день без часового пояса. Время внутри дня хранится отдельно.
 using Date = std::chrono::sys_days;
 using Time = std::chrono::minutes;
 
@@ -41,4 +40,4 @@ Date today();
 Interval<Date> week_of(Date date);
 Interval<Date> event_dates(Date current_date);
 
-}  // namespace semester
+}

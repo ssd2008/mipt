@@ -57,7 +57,7 @@ Id parse_id(std::string_view text) {
   return id;
 }
 
-}  // namespace
+}
 
 Console::Console(Planner& planner, std::istream& input, std::ostream& output)
     : planner_(planner), in_(input), out_(output) {}
@@ -75,7 +75,6 @@ std::string Console::ask(std::string_view prompt) {
   return value;
 }
 
-// Ошибочный ответ повторяет только текущее поле.
 template <typename Parser>
 auto Console::read(std::string_view prompt, Parser parser) {
   while (true) {
@@ -303,4 +302,4 @@ void Console::run(std::optional<Date> initial_week) {
   }
 }
 
-}  // namespace semester
+}

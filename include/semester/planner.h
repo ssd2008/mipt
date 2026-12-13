@@ -30,4 +30,4 @@ class Planner final {
   Schedule schedule_;
 };
 
-}  // namespace semester
+}
