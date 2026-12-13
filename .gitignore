@@ -1,0 +1,11 @@
+/build*/
+/cmake-build-*/
+/dist/
+*.dSYM/
+*.plan.saving/
+/*.plan
+.DS_Store
+.idea/
+.vscode/
+
+/planner
