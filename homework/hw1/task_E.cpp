@@ -29,16 +29,16 @@ int main() {
   std::cin >> n;
   std::vector<int> a(n);
   std::vector<int> b(n);
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> a[i];
   }
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> b[i];
   }
 
   int q;
   std::cin >> q;
-  for (int i = 0; i < q; i++) {
+  for (int i = 0; i < q; ++i) {
     int x;
     std::cin >> x;
     std::cout << FuncRes(a, b, x) << '\n';

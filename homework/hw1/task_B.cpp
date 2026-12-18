@@ -13,7 +13,7 @@ int main() {
 
   std::vector<double> prefix_log(n + 1);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     double value;
     std::cin >> value;
     prefix_log[i + 1] = prefix_log[i] + std::log(value);
@@ -26,7 +26,7 @@ int main() {
   std::cout << std::fixed;
   std::cout.precision(cPrecision);
 
-  for (int i = 0; i < q; i++) {
+  for (int i = 0; i < q; ++i) {
     int left;
     int right;
     std::cin >> left >> right;
