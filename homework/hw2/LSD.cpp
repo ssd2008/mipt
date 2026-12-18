@@ -10,7 +10,7 @@ void LSD(std::vector<uint64_t>& a) {
   int n = static_cast<int>(a.size());
   std::vector<uint64_t> result(n);
 
-  for (int byte = 0; byte < cCountBytes; byte++) {
+  for (int byte = 0; byte < cCountBytes; ++byte) {
     int count[cByte] = {};
 
     int shift = byte * cBitsInByte;
@@ -22,7 +22,7 @@ void LSD(std::vector<uint64_t>& a) {
 
     int position[cByte] = {};
 
-    for (int i = 1; i < cByte; i++) {
+    for (int i = 1; i < cByte; ++i) {
       position[i] = position[i - 1] + count[i - 1];
     }
 
@@ -46,7 +46,7 @@ int main() {
 
   std::vector<uint64_t> a(n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     std::cin >> a[i];
   }
 

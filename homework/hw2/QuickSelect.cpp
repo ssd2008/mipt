@@ -38,8 +38,8 @@ int Median5(int x1, int x2, int x3, int x4, int x5) {
 int MedianLess5(std::vector<int> a) {
   int n = static_cast<int>(a.size());
 
-  for (int i = 0; i < n; i++) {
-    for (int j = 0; j + 1 < n - i; j++) {
+  for (int i = 0; i < n; ++i) {
+    for (int j = 0; j + 1 < n - i; ++j) {
       if (a[j + 1] < a[j]) {
         std::swap(a[j], a[j + 1]);
       }
@@ -129,7 +129,7 @@ int main() {
   const int c2 = 45;
   const int mod = 10004321;
 
-  for (int i = 2; i < n; i++) {
+  for (int i = 2; i < n; ++i) {
     a[i] = (a[i - 1] * c1 + a[i - 2] * c2) % mod;
   }
   std::cout << QuickSelect(a, k) << '\n';

@@ -59,7 +59,7 @@ int main() {
   std::cin >> n;
   std::vector<std::pair<int, int>> v(2 * n);
 
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; ++i) {
     int l;
     int r;
     std::cin >> l >> r;
@@ -88,7 +88,7 @@ int main() {
 
   std::cout << result.size() / 2 << '\n';
 
-  for (std::size_t i = 0; i < result.size(); i++) {
+  for (std::size_t i = 0; i < result.size(); ++i) {
     if (i % 2 == 0) {
       std::cout << result[i] << " ";
     } else {
