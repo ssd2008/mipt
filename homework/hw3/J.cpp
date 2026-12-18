@@ -28,7 +28,7 @@ void PushDown(int i) {
     return;
   }
   if (child + 1 < n && v[child + 1] < v[child]) {
-    child++;
+    ++child;
   }
 
   if (v[child] < v[i]) {
