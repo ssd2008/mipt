@@ -34,6 +34,6 @@ int main() {
     double mean_log =
         (prefix_log[right + 1] - prefix_log[left]) / (right - left + 1);
 
-    std::cout << std::exp(mean_log) << n;
+    std::cout << std::exp(mean_log) << '\n';
   }
 }

@@ -41,7 +41,6 @@ int main() {
   for (int i = 0; i < q; i++) {
     int x;
     std::cin >> x;
-    std::cout << FuncRes(a, b, x) << '
-';
+    std::cout << FuncRes(a, b, x) << '\n';
   }
 }
