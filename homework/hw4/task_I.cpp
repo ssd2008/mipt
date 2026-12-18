@@ -58,7 +58,7 @@ int main() {
   }
   Build(1, 1, n);
 
-  while (q-- > 0) {
+  for (int i = 0; i < q; ++i) {
     int l;
     int r;
     int x;
